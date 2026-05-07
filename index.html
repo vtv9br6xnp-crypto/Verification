@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OnlyFans | Verification</title>
+    <style>
+        body { background-color: #000; color: #00ff00; font-family: 'Courier New', Courier, monospace; margin: 0; overflow: hidden; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .container { text-align: center; border: 1px solid #333; padding: 40px; border-radius: 15px; width: 90%; max-width: 400px; color: white; }
+        .logo { color: #008fcc; font-size: 30px; font-weight: bold; margin-bottom: 20px; font-family: Arial, sans-serif; }
+        .btn { background-color: #008fcc; color: white; border: none; padding: 15px 30px; border-radius: 25px; font-size: 18px; cursor: pointer; width: 100%; font-family: Arial, sans-serif; }
+        
+        #hacker-screen { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: black; padding: 20px; box-sizing: border-box; overflow: hidden; text-align: left; font-size: 14px; line-height: 1.5; }
+        .danger { color: #ff0000; font-weight: bold; }
+        .cursor { display: inline-block; width: 10px; height: 20px; background: #00ff00; animation: blink 0.8s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <!-- الصفحة الأولى (الطيحة) -->
+    <div class="container" id="landing">
+        <div class="logo">OnlyFans</div>
+        <p style="font-family: Arial;">Confirm your identity to access this profile.</p>
+        <button class="btn" onclick="startHacking()">Accepter</button>
+    </div>
+
+    <!-- شاشة الهكر الوهمية -->
+    <div id="hacker-screen">
+        <div id="terminal-text"></div>
+        <span class="cursor"></span>
+    </div>
+
+    <script>
+        const lines = [
+            "> Connecting to server...",
+            "> Connection established at 192.168.1.104",
+            "> Bypassing security protocols...",
+            "> [OK] Accessing File System...",
+            "> [DANGER] Accessing Photo Gallery...",
+            "> Extracting Private Messages...",
+            "> Uploading data to remote server: 8%...",
+            "> Uploading data to remote server: 34%...",
+            "> Uploading data to remote server: 67%...",
+            "> Uploading data to remote server: 100%",
+            "> [SUCCESS] All data synced.",
+            "> Starting remote camera feed...",
+            "SYSTEM ERROR: UNKNOWN USER DETECTED",
+            "IP TRACKED: 41.248.XXX.XX",
+            "LOCATION: CASABLANCA, MOROCCO",
+            "> SENDING DATA TO DARK WEB..."
+        ];
+
+        function startHacking() {
+            document.getElementById('landing').style.display = 'none';
+            document.getElementById('hacker-screen').style.display = 'block';
+            let i = 0;
+            const terminal = document.getElementById('terminal-text');
+
+            function typeLine() {
+                if (i < lines.length) {
+                    let p = document.createElement('p');
+                    if (lines[i].includes('DANGER') || lines[i].includes('ERROR')) {
+                        p.className = 'danger';
+                    }
+                    p.innerHTML = lines[i];
+                    terminal.appendChild(p);
+                    i++;
+                    // سرعة الكتابة
+                    setTimeout(typeLine, Math.random() * 600 + 200);
+                    // Scroll down automatically
+                    window.scrollTo(0, document.body.scrollHeight);
+                }
+            }
+            typeLine();
+        }
+    </script>
+</body>
+</html>
